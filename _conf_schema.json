@@ -1,0 +1,94 @@
+{
+  "fetch_enabled": {
+    "description": "自动抓取正文",
+    "hint": "关掉后只做卡片转文字，不访问任何网站。",
+    "type": "bool",
+    "default": true
+  },
+  "fetch_timeout": {
+    "description": "抓取超时（秒）",
+    "hint": "只影响非小红书、非 B 站的站点；B 站走 API，不适用这个超时。",
+    "type": "int",
+    "default": 10
+  },
+  "fetch_retry": {
+    "description": "超时重试次数",
+    "hint": "填 0-3。超时会重试（第二次多半命中对方缓存），404/403 不重试。",
+    "type": "int",
+    "default": 1
+  },
+  "fetch_max_chars": {
+    "description": "正文最多保留字数",
+    "hint": "0 = 不截断。长文会完整进上下文，token 涨得快时可调小。",
+    "type": "int",
+    "default": 0
+  },
+  "fetch_groups": {
+    "description": "只在指定群抓正文",
+    "hint": "填群号，多个用逗号或列表。留空 = 所有群都抓。",
+    "type": "list",
+    "default": []
+  },
+  "cache_ttl": {
+    "description": "内容缓存时长（秒）",
+    "hint": "同一篇笔记/视频在这个时间内只抓一次。缓存按内容 id 算，换分享参数仍算同一篇。",
+    "type": "int",
+    "default": 3600
+  },
+  "cache_max": {
+    "description": "缓存最多保留条数",
+    "hint": "超过后淘汰最早的一条，避免长时间运行占内存。",
+    "type": "int",
+    "default": 50
+  },
+  "skip_fetch_hosts": {
+    "description": "跳过抓取的域名",
+    "hint": "命中这些域名只保留卡片自带的标题，不访问网页（抓了也多半是空壳）。音乐/快手等纯 JS 站点已内置跳过，不用重复填。",
+    "type": "list",
+    "default": [
+      "douyin.com",
+      "iesdouyin.com",
+      "weibo.com",
+      "weibo.cn",
+      "t.cn",
+      "zhihu.com",
+      "zhimg.com"
+    ]
+  },
+  "attach_image": {
+    "description": "看图总开关",
+    "hint": "关闭后任何路径都不带图（卡片 / 聊天记录 / 引用）；只想关某一路请用下面三项各自调。",
+    "type": "bool",
+    "default": true
+  },
+  "max_images": {
+    "description": "卡片配图张数",
+    "hint": "小红书笔记图 / B 站动态配图。0 = 不读，-1 = 不限，其他数 = 上限。",
+    "type": "int",
+    "default": 9
+  },
+  "fwd_max_images": {
+    "description": "聊天记录配图张数",
+    "hint": "合并转发（聊天记录）里的图片。0 = 不读，-1 = 不限，其他数 = 上限。",
+    "type": "int",
+    "default": 9
+  },
+  "quote_max_images": {
+    "description": "引用消息配图张数",
+    "hint": "引用（回复）一条图片消息时的图片张数；引用卡片里的图仍由「卡片配图张数」管。0 = 不读，-1 = 不限，其他数 = 上限。",
+    "type": "int",
+    "default": 9
+  },
+  "max_field_len": {
+    "description": "字段最多保留字数",
+    "hint": "标题 / 摘要等单个字段的长度。0 = 不截断（链接始终完整，不受此项影响）。",
+    "type": "int",
+    "default": 0
+  },
+  "dump_raw": {
+    "description": "日志打印原始卡片",
+    "hint": "调试用，会包含 uin 等字段；确认字段结构后建议关掉。",
+    "type": "bool",
+    "default": true
+  }
+}
